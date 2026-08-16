@@ -1,0 +1,4 @@
+- hosts: k8s-servers
+  roles:
+    - prepare
+  become: yes

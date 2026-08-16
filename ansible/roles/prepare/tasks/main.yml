@@ -1,0 +1,14 @@
+#SPDX-License-Identifier: MIT-0
+---
+- name: Добавление пользователя Ansible под которым мы будем все делать
+  ansible.builtin.user:
+    name: ansible
+    create_home: yes
+
+- name: Добавление пользователя Ansible в sudoers
+  community.general.sudoers:
+    name: ansible
+    user: ansible
+    commands: ALL
+    nopassword: true
+      
