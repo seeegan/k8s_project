@@ -1,4 +1,4 @@
-- hosts: k8s-servers
+- hosts: controlnode2
   roles:
     - prepare
   become: yes

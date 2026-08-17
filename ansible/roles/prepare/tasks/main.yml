@@ -2,8 +2,9 @@
 ---
 - name: Добавление пользователя Ansible под которым мы будем все делать
   ansible.builtin.user:
-    name: ansible
-    create_home: yes
+      name: ansible
+      create_home: yes
+      shell: /bin/bash
 
 - name: Добавление пользователя Ansible в sudoers
   community.general.sudoers:
@@ -11,4 +12,26 @@
     user: ansible
     commands: ALL
     nopassword: true
-      
+
+- name: Меняем динамичный ip на статичный у хоста
+  ansible.builtin.shell: |
+    sudo touch /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
+    sudo echo "network: {config: disabled}" | sudo tee /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
+
+- name: Делаем кастомную конфигурацию сети
+  template:
+    src: network-config.yml.j2
+    dest: /etc/netplan/01-netcfg.yaml
+    owner: root
+    group: root
+    mode: '0600'
+
+- name: Проверяем все ли норм и применяем если норм
+  shell:
+    cmd: |
+      sudo netplan try
+      sudo netplan apply
+
+
+
+
