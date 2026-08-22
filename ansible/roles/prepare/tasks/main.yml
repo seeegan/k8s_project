@@ -29,7 +29,6 @@
 - name: Проверяем все ли норм и применяем если норм
   shell:
     cmd: |
-      sudo netplan try
       sudo netplan apply
 
 

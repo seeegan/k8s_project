@@ -1,4 +1,7 @@
-- hosts: controlnode2
+- hosts:
+  - controlnodes
+  - workernodes
   roles:
     - prepare
+    - common
   become: yes
