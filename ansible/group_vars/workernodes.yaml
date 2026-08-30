@@ -1,0 +1,9 @@
+workernode1: "192.168.0.104"
+workernode2: "192.168.0.105"
+dns_host: "192.168.0.120"
+
+apps_to_install:
+  - vim
+  - net-tools
+  - iptables
+  - dnsutils

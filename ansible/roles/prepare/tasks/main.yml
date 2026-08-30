@@ -25,11 +25,7 @@
     owner: root
     group: root
     mode: '0600'
-
-- name: Проверяем все ли норм и применяем если норм
-  shell:
-    cmd: |
-      sudo netplan apply
+  notify: apply netplan
 
 
 

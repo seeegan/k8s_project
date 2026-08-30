@@ -1,0 +1,6 @@
+dns: "192.168.0.106"
+
+apps_to_install:
+  - vim
+  - iptables
+  - net-tools

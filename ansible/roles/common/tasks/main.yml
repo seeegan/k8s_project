@@ -4,3 +4,13 @@
 - name: Меняем имя хоста
   hostname:
     name: "{{ inventory_hostname }}"
+
+- name: Update packages
+  shell:
+    cmd: |
+      sudo apt-get update
+
+- name: Install packages
+  apt:
+    name: "{{ apps_to_install }}"
+    state: present

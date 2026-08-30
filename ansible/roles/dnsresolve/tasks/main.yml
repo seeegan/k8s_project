@@ -1,0 +1,38 @@
+---
+- name: Принудительная настройка DNS (100% рабочий способ)
+  block:
+    - name: Создать /etc/resolv.conf с правильным DNS
+      ansible.builtin.copy:
+        dest: /etc/resolv.conf
+        content: |
+          nameserver 192.168.0.120
+          search local
+        mode: '0644'
+      register: resolv_conf
+
+    - name: Заблокировать /etc/resolv.conf от изменений
+      ansible.builtin.command:
+        cmd: "chattr +i /etc/resolv.conf"
+      when: resolv_conf.changed
+      changed_when: false
+
+    - name: Проверить, что настройки применились
+      ansible.builtin.shell:
+        cmd: "cat /etc/resolv.conf"
+      register: resolv_check
+      changed_when: false
+
+    - name: Показать содержимое /etc/resolv.conf
+      ansible.builtin.debug:
+        msg: "{{ resolv_check.stdout_lines }}"
+
+    - name: Проверить резолвинг
+      ansible.builtin.shell:
+        cmd: "nslookup controlnode3.local || ping -c 1 controlnode3.local"
+      register: dns_test
+      changed_when: false
+      ignore_errors: true
+
+    - name: Показать результат проверки DNS
+      ansible.builtin.debug:
+        msg: "{{ dns_test.stdout_lines }}"

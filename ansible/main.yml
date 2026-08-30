@@ -1,7 +1,5 @@
 - hosts:
-  - controlnodes
-  - workernodes
+  - dns
   roles:
-    - prepare
-    - common
+    - ssh-copy
   become: yes
